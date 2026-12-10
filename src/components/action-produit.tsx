@@ -34,7 +34,7 @@ export default function ActionProps() {
                         </div>
                     </div>
                     <a
-                        href='mailto:info@aaupe.org.ma'
+                        href=''
                         className='mt-5 lg:mt-0 w-full lg:w-[200px] lg:aspect-square rounded-xl flex flex-col gap-6 bg-slate-800 text-white p-6 hover:text-slate-50 justify-center items-center'>
                         <div className='text-center' style={{ lineHeight: 1.1 }}>
                             Contacter nous via WhatsApp

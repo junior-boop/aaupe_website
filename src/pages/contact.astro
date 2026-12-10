@@ -6,7 +6,6 @@ import Footer from "../components/Footer.astro";
 import Header from "../components/header";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
 import BanniereState from "../components/Banniere_state.astro";
-import Diaporama from "../components/diaporama";
 import ActionProps from "../components/action-produit";
 import Feedback from "../components/feedback";
 import ContactLine from "../components/ContactLine.astro";
@@ -36,5 +35,26 @@ import ContactLine from "../components/ContactLine.astro";
     <DonElement />
     <ContactLine />
     <Footer />
-  </body>
+  </body><script>
+    const form = document.querySelector("form") as HTMLFormElement;
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+
+      const response = await fetch("../php/index.php", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(Object.fromEntries(formData)),
+      });
+
+      if (response.ok) {
+        alert("Votre message a été envoyé avec succès");
+        form.reset();
+      } else {
+        alert("Une erreur est survenue lors de l'envoi de votre message");
+      }
+    });
+  </script>
 </html>

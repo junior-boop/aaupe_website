@@ -1,0 +1,59 @@
+---
+import { client } from "./graphql";
+
+const video = `query MyQuery {
+  videos {
+    id
+    miniature {
+      url
+    }
+    description
+    createdAt
+    videotitle
+    youtubeUrl
+  }
+}`;
+
+const { videos } = (await client.request(video)) as {
+  videos: {
+    id: string;
+    miniature: { url: string };
+    description: string;
+    createdAt: string;
+    videotitle: string;
+    youtubeUrl: string;
+  }[];
+};
+---
+
+<section class='py-20'>
+  <div class='max-w-[1280px] mx-auto'>
+    <div class='pb-10'>
+      <div
+        class='text-[42px] lg:text-[52px] font-judson font-bold pb-4 lg:pb-0'
+        style='line-height: 1;'>
+        Quelques Videos
+      </div>
+    </div>
+    <div class='grid grid-cols-3 gap-6'>
+      {
+        videos.map((el) => (
+          <a href={`${el.youtubeUrl}`} target='_blank'>
+            <div class=''>
+              <div class='bg-slate-100 w-full aspect-video rounded-xl relative overflow-hidden mb-4'>
+                <img src={`${el.miniature.url}`} alt='' class='w-full' />
+                <div class='absolute z-[1] bg-black w-full h-full top-0 left-0 text-white font-light flex items-center justify-center opacity-0 hover:opacity-60 duration-300 transition-opacity'>
+                  {" "}
+                  Lire sur Youtube
+                </div>
+              </div>
+              <div>
+                <h5 class='font-bold'>{el.videotitle}</h5>
+              </div>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

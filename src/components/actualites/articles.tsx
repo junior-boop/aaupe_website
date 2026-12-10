@@ -106,8 +106,14 @@ function Gallerie({ data }: { data: { url: string }[] }) {
 
     return (
         <div>
-            <div className="text-2xl font-bold mb-4">Quelque Images</div>
+            <div className="text-2xl font-bold mb-4">Quelques Images</div>
             {Liste}
         </div>
     )
 }
+
+
+
+
+
+

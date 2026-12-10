@@ -9,6 +9,7 @@ type Membres = {
     telephone: string,
     posteResponsabilite: string,
     id: string,
+    organisation: 'aaupe' | 'upe'
     photo: {
         url: string
     }
@@ -17,13 +18,14 @@ type Membres = {
 
 const getData = async () => {
     const query = `query MyQuery {
-  membres {
+  membres(orderBy: indice_ASC) {
     nom
     prenom
     adresseMail
     telephone
     posteResponsabilite
     id
+    organisation
     photo {
       url
     }
@@ -40,7 +42,6 @@ export default function MembresPage() {
     useEffect(() => {
         async function dataMembre() {
             const data = await getData()
-            console.log(data.membres)
             setMmbres(data.membres)
         }
 
@@ -58,14 +59,37 @@ export default function MembresPage() {
     }
     return (
         <div className='max-w-[1280px] mx-auto px-6 lg:px-0'>
+            <div className='grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-9 py-6 lg:py-0 mb-16'>
+                {
+                    membres.map(el => {
+                        if (el.organisation === 'aaupe') {
+                            return (<Member
+                                image={el.photo.url}
+                                name={el.nom}
+                                surname={el.prenom}
+                                role={el.posteResponsabilite}
+                                key={el.id}
+                            />)
+                        }
+                    })
+                }
+            </div>
+            <div className="py-3 lg:py-6 text-2xl lg:text-4xl font-bold ">
+                Membres de UPE
+            </div>
             <div className='grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-9 py-6 lg:py-0'>
                 {
-                    membres.map(el => (<Member
-                        image={el.photo.url}
-                        name={el.nom}
-                        surname={el.prenom}
-                        role={el.posteResponsabilite}
-                    />))
+                    membres.map(el => {
+                        if (el.organisation === 'upe') {
+                            return (<Member
+                                image={el.photo.url}
+                                name={el.nom}
+                                surname={el.prenom}
+                                role={el.posteResponsabilite}
+                                key={el.id}
+                            />)
+                        }
+                    })
                 }
             </div>
         </div>
