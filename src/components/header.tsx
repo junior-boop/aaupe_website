@@ -229,11 +229,8 @@ function Submenu_phone({
     return (
         <>
             <li className="h-full ">
-                <button onClick={() => setMenu(true)} className="flex text-gray-800 text-xl font-medium w-full items-center px-6 items-center justify-between py-5 border-t" style={{ lineHeight: 1 }}>
+                <button onClick={() => setMenu(true)} className="flex text-gray-800 text-xl font-medium w-full items-center px-6 justify-between py-5 border-t" style={{ lineHeight: 1 }}>
                     {titre}
-                    <div>
-                        <RiArrowRightLine className="h-7 w-7" />
-                    </div>
                 </button>
                 {
                     menu && (
